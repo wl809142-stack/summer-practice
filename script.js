@@ -5,6 +5,17 @@ const navLinks = document.querySelectorAll('.nav-menu a');
 const backToTop = document.querySelector('.back-to-top');
 const revealItems = document.querySelectorAll('.section-reveal');
 const sections = document.querySelectorAll('main section[id]');
+const heroSlides = document.querySelectorAll('.hero-slide');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (heroSlides.length > 1 && !prefersReducedMotion) {
+  let heroIndex = 0;
+  window.setInterval(() => {
+    heroSlides[heroIndex].classList.remove('is-active');
+    heroIndex = (heroIndex + 1) % heroSlides.length;
+    heroSlides[heroIndex].classList.add('is-active');
+  }, 4200);
+}
 
 function closeMenu() {
   body.classList.remove('menu-open');
